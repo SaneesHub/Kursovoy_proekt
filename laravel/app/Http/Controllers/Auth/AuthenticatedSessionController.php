@@ -22,22 +22,12 @@ class AuthenticatedSessionController extends Controller
     /**
      * Handle an incoming authentication request.
      */
-    public function store(Request $request): RedirectResponse
+    public function store(LoginRequest $request): RedirectResponse
     {
-        $request->validate([
-            'email' => ['required', 'string', 'email'],
-            'password' => ['required', 'string'],
-        ]);
-
-        if (! Auth::attempt($request->only('email', 'password'), $request->boolean('remember'))) {
-            return back()->withErrors([
-                'email' => __('auth.failed'),
-            ])->onlyInput('email');
-        }
-
+        $request->authenticate();
         $request->session()->regenerate();
 
-        return redirect()->intended(\App\Providers\RouteServiceProvider::redirectToByRole($request->user()));
+        return redirect()->intended(route('dashboard', absolute: false));
     }
 
     /**

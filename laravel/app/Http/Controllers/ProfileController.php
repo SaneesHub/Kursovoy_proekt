@@ -29,12 +29,10 @@ class ProfileController extends Controller
      */
     public function update(ProfileUpdateRequest $request): RedirectResponse
     {
-        $request->user()->fill($request->validated());
-
-        if ($request->user()->isDirty('email')) {
-        }
-
-        $request->user()->save();
+        $request->user()->update([
+            'fio' => $request->validated('name'),
+            'email' => $request->validated('email'),
+        ]);
 
         return Redirect::route('profile.edit')->with('status', 'profile-updated');
     }
@@ -67,8 +65,8 @@ class ProfileController extends Controller
             ->with('service') // ensure relation is defined
             ->get();
         $users = [];
-        if ($user->id_role == 1) {
-            $users = User::where('id_role', '!=', 1)->get(); // кроме других админов
+        if ($user->id_role === User::ROLE_ADMIN) {
+            $users = User::where('id_role', '!=', User::ROLE_ADMIN)->get();
         }
 
         return view('dashboard', compact('services', 'users'));

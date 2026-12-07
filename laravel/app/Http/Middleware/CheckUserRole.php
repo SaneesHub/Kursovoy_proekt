@@ -4,16 +4,13 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
-use Illuminate\Support\Facades\Auth;
 
 class CheckUserRole
 {
-    public function handle($request, Closure $next, $role)
+    public function handle(Request $request, Closure $next, string ...$roles): Response
     {
-        if (Auth::check() && Auth::user()->id_role == $role) {
-            return $next($request);
-        }
+        abort_unless($request->user() && in_array((string) $request->user()->id_role, $roles, true), 403);
 
-        abort(403);
-    }   
+        return $next($request);
+    }
 }

@@ -31,14 +31,7 @@
                         @endif
                     </td>
                     <td>
-                        @if (!$invoice->status_payment)
-                            <form method="POST" action="{{ route('invoice.pay', $invoice->id_invoice) }}">
-                                @csrf
-                                <button type="submit" class="btn btn-sm btn-success">Оплатить</button>
-                            </form>
-                        @else
-                            <span class="text-muted">—</span>
-                        @endif
+                        <a href="{{ route('invoice.show', $invoice->id_invoice) }}">Открыть счёт</a>
                     </td>
                 </tr>
             @endforeach

@@ -32,11 +32,19 @@ class User extends Authenticatable
 {
     use Notifiable;
 
+    public const ROLE_ADMIN = 1;
+    public const ROLE_OPERATOR = 2;
+    public const ROLE_CUSTOMER = 3;
+
     protected $table = 'users_app';
     protected $primaryKey = 'id_user';
     public $incrementing = true;
     protected $keyType = 'int';
     public $timestamps = false;
+
+    protected $hidden = ['hash_password', 'remember_token'];
+
+    protected $casts = ['id_role' => 'integer'];
 
     protected $fillable = [
         'id_role',
@@ -45,10 +53,19 @@ class User extends Authenticatable
         'hash_password',
     ];
 
-    // Laravel ожидает метод getAuthPassword
-    public function getAuthPassword()
+    public function getAuthPasswordName()
     {
-        return $this->hash_password;
+        return 'hash_password';
+    }
+
+    public function canHandleSupport(): bool
+    {
+        return in_array($this->id_role, [self::ROLE_ADMIN, self::ROLE_OPERATOR], true);
+    }
+
+    public function role()
+    {
+        return $this->belongsTo(Role::class, 'id_role');
     }
     public function getEmailAttribute()
     {

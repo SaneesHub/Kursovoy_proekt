@@ -28,9 +28,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class Message extends Model
 {
-	protected $connection = 'pgsql';
 	protected $table = 'message';
-	public $incrementing = false;
+	protected $primaryKey = 'id_message';
 	public $timestamps = false;
 
 	protected $casts = [

@@ -21,12 +21,7 @@
         </div>
 
         @if (!$invoice->status_payment)
-            <form action="{{ route('invoice.pay', $invoice->id_invoice) }}" method="POST">
-                @csrf
-                <button type="submit" class="bg-blue-600 text-white px-4 py-2 rounded hover:bg-blue-700">
-                    <i class="fas fa-credit-card mr-1"></i> Оплатить
-                </button>
-            </form>
+            <p>Онлайн-оплата пока недоступна.</p>
         @else
             <div class="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mt-4">
                 <i class="fas fa-check-circle mr-2"></i> Вы уже оплатили данный счёт.

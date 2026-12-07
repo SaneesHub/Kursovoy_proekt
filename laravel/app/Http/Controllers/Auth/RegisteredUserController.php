@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Http\Controllers\Controller;
 use App\Models\User;
-use App\Providers\RouteServiceProvider;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
@@ -36,7 +35,7 @@ class RegisteredUserController extends Controller
 
 
         $user = User::create([
-            'id_role' => 3, // роль пользователь
+            'id_role' => User::ROLE_CUSTOMER,
             'fio' => $request->name,
             'email' => $request->email,
             'hash_password' => Hash::make($request->password),
@@ -44,7 +43,7 @@ class RegisteredUserController extends Controller
 
         Auth::login($user);
 
-        return redirect(RouteServiceProvider::HOME);
+        return redirect()->route('dashboard');
     }
 
 }

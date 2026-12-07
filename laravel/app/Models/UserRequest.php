@@ -27,9 +27,8 @@ use Illuminate\Database\Eloquent\Model;
  */
 class UserRequest extends Model
 {
-	protected $connection = 'pgsql';
 	protected $table = 'user_request';
-	public $incrementing = false;
+	protected $primaryKey = 'id_request';
 	public $timestamps = false;
 
 	protected $casts = [
@@ -48,11 +47,7 @@ class UserRequest extends Model
 
 	public function user()
 	{
-		return $this->belongsTo(User::class, 'id_role')
-					->where('User.id_role', '=', 'user_request.id_role')
-					->where('User.id_user', '=', 'user_request.id_role')
-					->where('User.id_role', '=', 'user_request.id_user')
-					->where('User.id_user', '=', 'user_request.id_user');
+		return $this->belongsTo(User::class, 'id_user');
 	}
 
 	public function messages()

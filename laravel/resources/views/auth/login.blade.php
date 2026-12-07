@@ -19,8 +19,11 @@
                 <label for="email" class="form-label">Email</label>
                 <div class="input-with-icon">
                     <i class="fas fa-envelope"></i>
-                    <input type="email" id="email" name="email" class="form-input" placeholder="Ваш email" required autofocus>
+                    <input type="email" id="email" name="email" value="{{ old('email') }}" class="form-input" placeholder="Ваш email" required autofocus>
                 </div>
+                @error('email')
+                    <p role="alert">{{ $message }}</p>
+                @enderror
             </div>
 
             <div class="form-group">

@@ -7,6 +7,12 @@
 <a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
 </p>
 
+## Локальный запуск NetProvider
+
+Перед запуском Compose скопируйте корневой `.env.example` в корневой `.env` и задайте уникальный `DB_PASSWORD`. Соберите ресурсы интерфейса командой `npm run build` из каталога `laravel`. Apache доступен на `http://localhost:8080` и обслуживает только каталог `laravel/public`. PostgreSQL доступен внутри сети Compose, а для запуска pgAdmin нужны отдельные учётные данные и команда `docker compose --profile tools up -d`.
+
+Для существующей БД смените пароль роли PostgreSQL отдельно. Изменение `DB_PASSWORD` в Compose не меняет пароль в уже созданном томе. До запуска миграций должна быть подготовлена доменная схема PostgreSQL, включая `network_device`, `user_request` и `message`. Начальная учётная запись администратора больше не создаётся через сидер с предустановленным паролем. При обновлении работающего экземпляра очистите или пересоберите кэш маршрутов и конфигурации Laravel.
+
 ## About Laravel
 
 Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:

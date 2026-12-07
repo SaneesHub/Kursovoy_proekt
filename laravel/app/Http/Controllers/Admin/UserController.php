@@ -25,10 +25,10 @@ class UserController extends Controller
     public function update(Request $request, $id)
     {
         $user = User::findOrFail($id);
-        $request->validate([
-            'id_role' => 'required|exists:Role,ID_role',
+        $validated = $request->validate([
+            'id_role' => 'required|integer|exists:role,id_role',
         ]);
-        $user->id_role = $request->ID_role;
+        $user->id_role = $validated['id_role'];
         $user->save();
 
         return redirect()->route('admin.users.index')->with('success', 'Роль пользователя обновлена.');

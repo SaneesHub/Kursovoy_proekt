@@ -7,15 +7,6 @@ use Illuminate\Http\Request;
 
 class ServiceAdminController extends Controller
 {
-    public function index()
-    {
-        return view('welcome', [
-            'internetServices' => Service::where('type_services', 'Домашний интернет')->get(),
-            'tvServices' => Service::where('type_services', 'Спутниковое ТВ')->get(),
-            'mobileServices' => Service::where('type_services', 'Мобильные услуги')->get()
-        ]);
-    }
-
     public function create() {
         return view('admin.services.create');
     }
@@ -27,13 +18,13 @@ class ServiceAdminController extends Controller
 
     public function store(Request $request)
     {
-        $request->validate([
+        $values = $request->validate([
             'description_services' => 'required|string|max:255',
             'type_services' => 'required|string',
             'tariff_price' => 'required|numeric'
         ]);
 
-        Service::create($request->all());
+        Service::create($values);
 
         return redirect()->route('home')->with('success', 'Услуга успешно добавлена!');
     }
@@ -41,13 +32,13 @@ class ServiceAdminController extends Controller
     public function update(Request $request, $id) {
         $service = Service::findOrFail($id);
 
-        $request->validate([
+        $values = $request->validate([
             'description_services' => 'required|string|max:255',
             'tariff_price' => 'required|numeric',
             'type_services' => 'required|string'
         ]);
 
-        $service->update($request->all());
+        $service->update($values);
         return redirect()->route('home')->with('success', 'Услуга обновлена.');
     }
 
